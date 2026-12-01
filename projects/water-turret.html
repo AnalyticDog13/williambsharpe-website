@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Water Turret - William Sharpe</title>
+  <meta name="description" content="An autonomous water turret that tracks targets in 3D with stereo vision, aims ahead of them and shoots them out of the air. Built in one week over Thanksgiving break 2026.">
+  <link rel="canonical" href="https://williambsharpe.com/projects/water-turret">
+  <meta name="author" content="William Sharpe">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="William Sharpe">
+  <meta property="og:title" content="Water Turret - William Sharpe">
+  <meta property="og:description" content="An autonomous water turret that tracks targets in 3D with stereo vision, aims ahead of them and shoots them out of the air. Built in one week over Thanksgiving break 2026.">
+  <meta property="og:url" content="https://williambsharpe.com/projects/water-turret">
+  <meta property="og:image" content="https://williambsharpe.com/img/og/water-turret.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Water Turret - William Sharpe">
+  <meta name="twitter:description" content="An autonomous water turret that tracks targets in 3D with stereo vision, aims ahead of them and shoots them out of the air. Built in one week over Thanksgiving break 2026.">
+  <meta name="twitter:image" content="https://williambsharpe.com/img/og/water-turret.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Autonomous Water Turret", "description": "An autonomous water turret that tracks targets in 3D with stereo vision, aims ahead of them and shoots them out of the air. Built in one week over Thanksgiving break 2026.", "url": "https://williambsharpe.com/projects/water-turret", "image": "https://williambsharpe.com/img/og/water-turret.jpg", "author": {"@type": "Person", "name": "William Sharpe", "url": "https://williambsharpe.com/"}}</script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <header class="site-header container">
+      <a class="site-name" href="../">William Sharpe</a>
+      <nav aria-label="Primary"><a href="../projects.html" aria-current="page">projects</a></nav>
+    </header>
+
+    <div class="content container">
+      <header>
+        <h1 class="page-title">Autonomous Water Turret</h1>
+        <p class="page-sub">A turret that sees in 3D, predicts where a target in the air is going, and shoots it down with water.</p>
+        <div class="page-meta">
+          <div>Planned, sourced, wired, soldered and tested by me; software built with Claude Code</div>
+          <div class="row"><time>Nov 2026</time><span class="dot">&middot;</span><span>One week over Thanksgiving break, about 15 hours</span><span class="dot">&middot;</span><a class="u" href="https://github.com/AnalyticDog13/water-turret" target="_blank" rel="noopener">Code on GitHub &#8599;</a></div>
+        </div>
+      </header>
+
+      <article>
+        <div class="figure">
+          <div class="breakout">
+            <video class="clip" autoplay loop muted playsinline controls preload="metadata" poster="../img/water-turret/tracker-view-poster.jpg" width="1280" height="480" aria-label="The turret's own view from its left and right cameras at night: a red balloon swings through the frame, circled in green, while a magenta cross marks the aim point ahead of it and a stream of water sprays toward it.">
+            <source src="../img/water-turret/tracker-view.mp4" type="video/mp4">
+          </video>
+          </div>
+          <p class="caption"><em>What the turret sees. Left and right cameras side by side. Green circle: the detected target. Magenta cross: where it's aiming, ahead of the target to cover its motion and the water's travel time. The streak is the water.</em></p>
+        </div>
+
+        <p>The goal was simple to say and hard to do: build something that can shoot objects out of the air. A pair of cameras finds the target, measures where it is in 3D, works out where it will be by the time the water gets there, and swings a nozzle on a pan/tilt turret to meet it. In the demo the target is a red balloon swinging on a string, at night, in my backyard.</p>
+        <p>I'm studying Electrical and Computer Engineering, but my classes so far hadn't given me much hands-on hardware work, and I wanted to build something physical that had to actually work in the real world. So over Thanksgiving break I gave myself one week. It took about 15 hours of building, from a written plan and a parts list to a turret hitting a moving target outdoors.</p>
+
+        <h2>The plan</h2>
+        <p>Before the break I wrote a <a href="https://github.com/AnalyticDog13/water-turret/blob/main/docs/Water%20Turret%20Project%20Plan.pdf" target="_blank" rel="noopener">one-week build plan</a>: how the system works, six phases that each prove one thing (fire on command, aim, see, calibrate, hit still targets, hit moving targets), a day-by-day schedule, a parts list with what each part is for, safety rules, and similar builds to learn from. The budget was about $230, on top of a Raspberry Pi 5 I already had.</p>
+        <p>Sourcing was the biggest risk of the week, because Thanksgiving slows shipping. I ordered anything that blocked other work first (valve, servos, bracket, camera and the Pi 5 camera cable) on fast shipping, and picked up the plumbing at the hardware store. Some choices came straight from research for the plan:</p>
+        <ul>
+          <li><strong>A direct-acting, normally closed solenoid valve.</strong> The common pilot-operated kind opens slowly and needs a minimum pressure, and normally closed means no water flows if power is lost.</li>
+          <li><strong>A logic-level MOSFET module.</strong> The common IRF520 boards barely turn on from the Pi's 3.3 V pins.</li>
+          <li><strong>DS3225 25 kg&middot;cm digital servos and a PCA9685 driver board,</strong> because a water-filled nozzle is heavy and the Pi's own PWM jitters.</li>
+          <li><strong>A separate 12 V to 6 V buck converter for the servos,</strong> because their current spikes would brown out the Pi.</li>
+        </ul>
+
+        <h2>Timeline</h2>
+        <table>
+          <thead><tr><th>When</th><th>What happened</th></tr></thead>
+          <tbody>
+            <tr><td>Nov 20</td><td>Wrote the plan and ordered parts</td></tr>
+            <tr><td>Before Nov 23</td><td>Built the pan/tilt, wired servo power, keyboard servo control, single-camera red tracking, wooden mount</td></tr>
+            <tr><td>Nov 23</td><td>Rewrote the tracker (motion filter, Kalman filter) and tuned color from measured data</td></tr>
+            <tr><td>Nov 24</td><td>Architecture decisions: fixed cameras, stereo vision for depth</td></tr>
+            <tr><td>Nov 25</td><td>Debugged the second camera; designed the valve and laser circuits</td></tr>
+            <tr><td>Nov 27</td><td>Soldered and wired the valve driver; first Pi-controlled valve test; built and calibrated the stereo rig</td></tr>
+            <tr><td>Nov 28</td><td>Built the laser circuit; depth within 1% at 3 to 10 ft; turret calibrated to 0.27&deg;; tracking with aim-ahead</td></tr>
+            <tr><td>Nov 29</td><td>Raised the frame rate from about 17 to 30 fps; moved outdoors; first water fired at a moving balloon</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Version 1: one camera and a block of wood</h2>
+        <p>The first version was one camera on a stand and two servos on a wooden block. I assembled the pan/tilt bracket, wired the 12 V battery through the buck converter to the PCA9685 and the servos, and wrote a small program to drive them from the keyboard. Then I stepped each servo carefully to find its safe limits, pan and tilt separately, so nothing would bind or slam into the frame.</p>
+        <p>For vision I installed OpenCV on the Pi and wrote a red-object tracker: capture a frame, convert it to HSV (red wraps around both ends of the hue range, so it needs two masks), clean the mask up, and circle the largest red blob. It worked on a desk. It also locked onto my face and a tan chair.</p>
+
+        <div class="figure">
+          <div class="pair">
+            <img src="../img/water-turret/first-build-single-camera.webp" alt="The first build: one camera on a wooden plate on a white stand, a pan/tilt servo bracket on a block of wood, a Raspberry Pi 5, a PCA9685 servo board and a buck converter on a plywood desk" loading="lazy" width="1200" height="1600">
+            <img src="../img/water-turret/pca9685-to-pi-wiring.webp" alt="Close-up of the PCA9685 servo driver wired to the Raspberry Pi 5's GPIO header with four jumper wires, with the servo cables plugged into the driver" loading="lazy" width="1200" height="1600">
+          </div>
+          <p class="caption"><em>Left: the first build, with one camera. Right: the PCA9685 servo driver on the Pi's I&sup2;C pins.</em></p>
+        </div>
+
+        <p>The fixes were data, not guesses. We captured real frames and measured the color of each region: skin topped out at a saturation of 153, the orange furniture at 171, and the red target sat between 185 and 252. Raising the cutoff to 170 removed faces and furniture while keeping about 83% of the target. A background model now ignores red things that don't move, a Kalman filter follows the target through brief misses, and a target that sits still for 1.5 s is released so a red mug on a desk can't hold the lock forever. Each fix was checked by a suite of 12 tests on synthetic scenes before I trusted it on the real camera.</p>
+
+        <h2>The big change: seeing in 3D</h2>
+        <p>The plan was to map camera pixels straight to servo angles. Working through it, I realized that mapping only holds at the distance you calibrate at: with the camera 8 cm from the turret's pivot, calibrating at 3 m leaves about 3&deg; of error at 1 m. And to aim ahead of a moving target I needed to know how far away it was. I compared apparent size, time-of-flight sensors, depth cameras and stereo vision, and chose stereo: two cameras about 20 cm apart, fixed in place with the turret beneath them, so the tracker's background model stays valid and the turret's motion never shakes the view.</p>
+        <p>The second camera didn't work. Instead of guessing, I ran a swap matrix: three cameras, two ribbon cables, both camera ports. One camera worked everywhere and the other two failed everywhere. I ruled out software from the boot config and firmware logs, then forced the camera driver to load, which failed with an I&sup2;C error reading the chip ID: the sensor itself never answered. That proved the cameras were dead, not the cable or port, so I ordered a replacement, and it worked on first install. Along the way I found one port's latch was snapped, and that it works fine taped down.</p>
+
+        <h2>Stereo calibration</h2>
+        <p>I mounted both cameras on one rigid board, leveled them, and printed a checkerboard. The printer scaled it to 96%, so instead of reprinting I measured the real squares (24.0 mm) and used that. To collect data quickly I had a capture tool built that shows both cameras live and saves a pair only when the board is fully visible in both and held still, since the two cameras aren't hardware-synchronized. An auto mode saves whenever the board moves to a new pose. I captured about 60 pairs from 0.5 to 2.2 m at steep tilts and checked coverage between sessions to fill gaps.</p>
+        <p>The first test exposed a real problem: depth was right at 3 to 4 ft but off by 25 cm at 5 ft. Each camera was adjusting its own white balance, so the red mask differed between views and shifted the measured disparity by several pixels. The fix was to lock both cameras to identical exposure and color gains and to measure disparity by matching image patches with sub-pixel accuracy rather than comparing mask centers. Later, after moving the rig, a 20-second self-check I'd added caught a 3.2 px drift: the cameras had twisted about 0.3&deg; relative to each other. I tightened the mounts and recalibrated, and the new calibration came out better than the first.</p>
+        <table>
+          <thead><tr><th>Tape-measured</th><th class="n">Measured</th><th class="n">Error</th></tr></thead>
+          <tbody>
+            <tr><td>3 ft</td><td class="n">3.03 ft</td><td class="n">+0.8 cm</td></tr>
+            <tr><td>5 ft</td><td class="n">5.04 ft</td><td class="n">+1.2 cm</td></tr>
+            <tr><td>8 ft</td><td class="n">8.01 ft</td><td class="n">+0.2 cm</td></tr>
+            <tr><td>10 ft</td><td class="n">10.00 ft</td><td class="n">0.0 cm</td></tr>
+          </tbody>
+        </table>
+        <p>Final stereo reprojection error was 0.165 px, with a computed baseline of 193.1 mm against 195 mm on my tape measure.</p>
+
+        <h2>Wiring, soldering and three power supplies</h2>
+        <p>The system runs on three separate supplies, so a surge from the valve or servos can't reset the Pi: USB-C for the Pi, a 12 V battery through the 6 V buck converter for the servos, and a dedicated 12 V supply for the valve. 12 V never touches the Pi.</p>
+        <ul>
+          <li><strong>Valve driver.</strong> I separated one MOSFET module from a panel of six, identified its terminals from photos of both sides, and soldered header pins into its signal holes so it connects to the Pi with jumpers. A 1N4007 flyback diode across the valve coil absorbs the voltage spike when the coil switches off. I tested in stages so each link was proven before adding power: blink the module's LED from the Pi with 12 V unplugged, power up with the pin held low and listen for nothing, then a single 200 ms pulse (it clicked), then a 5 s hold.</li>
+          <li><strong>Laser switch.</strong> For calibration I added a Class 2 laser, switched by a 2N2222A transistor on a mini breadboard. I sized the base resistor from the Pi's pin limit: three 220 &Omega; resistors in series give 660 &Omega; and about 3.9 mA of base current for a 25 mA laser. In parallel they would pull about 35 mA and damage the pin.</li>
+          <li><strong>A pin conflict.</strong> The valve was planned on the same GPIO pin as the laser, so I moved it to GPIO27, and moved grounds so every device has its own. GPIO27 is pulled low at boot, so the valve stays shut while the Pi starts.</li>
+        </ul>
+
+        <div class="figure">
+          <div class="breakout"><img class="rounded" src="../img/water-turret/wiring-diagram.webp" alt="Complete wiring diagram: the Raspberry Pi 5's pin assignments, the PCA9685 driving the pan and tilt servos from a 6 V buck converter, two stereo cameras, the laser switch on a breadboard, and the MOSFET module switching the 12 V solenoid valve with a flyback diode, each with its own power supply" loading="lazy" width="2006" height="1300"></div>
+          <p class="caption"><em>The as-built wiring. Full pin tables are in the <a href="https://github.com/AnalyticDog13/water-turret/blob/main/docs/WIRING.md" target="_blank" rel="noopener">wiring doc</a>.</em></p>
+        </div>
+
+        <div class="figure">
+          <img class="rounded portrait" src="../img/water-turret/electronics-board.webp" alt="The electronics board: Raspberry Pi 5, the laser circuit on a mini breadboard, the buck converter, the MOSFET module, the PCA9685 servo driver, and the brass solenoid valve with a hose barb, all on plywood" loading="lazy" width="1200" height="1600">
+          <p class="caption"><em>The electronics laid out on plywood: Pi, laser breadboard, buck converter, MOSFET module, servo driver and the solenoid valve.</em></p>
+        </div>
+
+        <h2>Teaching the turret where it points</h2>
+        <p>Stereo tells you where the target is relative to the cameras. The turret still needs to know where it points. My idea was to let it calibrate itself with the laser: at each aim position, compare frames with the laser off and on to find the dot in both cameras, triangulate the dot in 3D, and fit a geometric model of the turret (its pivot position, its rotation relative to the cameras, each servo's scale, offset and curve, the laser's offset), 14 parameters in all, to hundreds of these points. I set the corners of the view and let it sweep the room unattended.</p>
+
+        <div class="figure">
+          <div class="media breakout">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="../img/water-turret/aim-check-poster.jpg" aria-label="Indoors: the calibration program on a monitor shows both camera views with hundreds of small calibration dots; a point is clicked, the turret on its wooden frame swings the laser to it, and the program reports a miss of about 2 cm at 3.6 m.">
+              <source src="../img/water-turret/aim-check.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="caption"><em>Checking the calibration indoors. Each dot on screen is a laser sample. I click a point, the turret aims the laser there, and the cameras measure the miss: about 2 cm at 3.5 m.</em></p>
+        </div>
+
+        <p>The first fit was 0.38&deg;, but aiming felt worse than that. I suspected the servos weren't returning to the same angle, and a repeatability test confirmed it: from the same direction they repeat within 0.2&deg;, but arriving from above versus below differs by 0.6 to 0.7&deg;, from gear slack. The sweep had moved in small steps while real aiming makes big jumps, so the calibration had learned the wrong habit. Re-collecting the points in random order, approaching each one the way aiming does, cut the median aim error from <strong>0.62&deg; to 0.27&deg;</strong>, about 1.2 cm at 3.5 m. The lesson I took away: calibrate with the same motion you use in operation.</p>
+
+        <h2>Tracking and aiming ahead</h2>
+        <p>I got the idea for aiming ahead from face-tracking gimbal videos. A Kalman filter on the 3D position estimates velocity, and the turret aims at where the target will be. With a mug sliding at 30 cm/s, aiming ahead cut the error about 2.5&times;, from 6.4 cm to 2.6 cm.</p>
+        <ul>
+          <li><strong>YOLO vs color.</strong> I tested a YOLO object detector on the Pi. Optimized, it ran at 30 ms per frame, but it found small balls in only 8 to 21% of frames and pushed the Pi into undervoltage. I chose to stay with color and make it smarter with cheap checks: round shape, and a learned real-world size that has to match the stereo distance.</li>
+          <li><strong>Motion blur.</strong> It lost thrown balls because a 50 ms exposure smeared a fast ball into a streak that failed the roundness check. Capping exposure at 10 ms fixed the blur.</li>
+          <li><strong>Frame rate.</strong> I asked whether we could go faster, so we profiled each stage. One background filter took 16.5 ms per camera; rewriting it brought it to 3.4 ms with an identical result. The tracker went from about 17 to about 30 fps.</li>
+          <li><strong>Power.</strong> Freezes turned out to be undervoltage from a weak USB-C supply, not code. A stronger charger fixed them.</li>
+        </ul>
+
+        <h2>Water</h2>
+        <p>The water path runs from the garden hose into the valve, which sits at the dry end by the electronics, then through a hose up to the nozzle. My first nozzle was a &#8539;" air blow-gun tip, and it turned water into a misty spray that was impossible to aim. I swapped it for a &frac12;" hose stop, a &frac12;" female to &#8540;" male adapter, and the small brass straight-stream tip from my original parts list, which gives a tight stream. I also realized water left in the hose would drip onto the servos after each shot, so the turret now parks level after firing and the nozzle drains forward, clear of them.</p>
+        <p>Fire control is built to be safe by default. It starts disarmed; once armed it fires a continuous stream only while the aim is on the target, at most 10 s at a time and 20 s in any 30 s, and a watchdog closes the valve if the program stalls. Outdoors at night, I tuned it live: the balloon's color sat right at the old saturation cutoff, so I lowered it, and the stream kept trailing the balloon, so the log showed the lead wasn't enough once servo lag under the hose's weight, valve delay and the water's flight time were added up. Raising the lead to about 1 s at 2 to 3 m put the water on the balloon.</p>
+
+        <div class="figure">
+          <div class="media breakout">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="../img/water-turret/shooting-two-angles-poster.jpg" aria-label="Two angles of the outdoor test at night. First a wide shot: I swing a red balloon on a string from a long pole while the turret on the table follows it. Then a close shot from behind the turret: the nozzle tracks the swinging balloon and sprays water at it.">
+              <source src="../img/water-turret/shooting-two-angles.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="caption"><em>The same test from two angles: a wide shot, then from behind the turret as it follows the swinging balloon and sprays it. (Has sound.)</em></p>
+        </div>
+
+        <p>The result: the turret consistently tracked the balloon as it swung through the air and kept hitting it with water from a distance.</p>
+
+        <h2>Tradeoffs I made</h2>
+        <p>One week meant choosing what to cut, and some cuts led to better ideas.</p>
+        <ul>
+          <li><strong>Stereo instead of a single camera.</strong> More work up front, but it made aiming work at any distance and made aiming ahead possible.</li>
+          <li><strong>A laser instead of hand calibration.</strong> The plan had me pointing the nozzle at marks by hand. The laser let the turret measure itself hundreds of times, unattended.</li>
+          <li><strong>A swinging balloon instead of thrown objects.</strong> Thrown objects need a gravity-aware motion model, so I proved the system on a target that moves continuously first.</li>
+          <li><strong>Garden hose only.</strong> The plan's second stage pressurized the water with an air compressor and a tank for more range. I stayed on hose pressure, as the plan allowed if time ran short.</li>
+          <li><strong>A continuous stream instead of short bursts</strong>, which tolerates a few centimeters of aim error.</li>
+          <li><strong>A rushed outdoor calibration.</strong> Remounting with the hose and a zip-tied laser added wobble, so outdoors it reached about 0.85&deg; instead of 0.27&deg;. That's enough for a stream, not for precision, and it's the first thing I'll redo.</li>
+          <li><strong>Hand-tuned lead and arc.</strong> I planned to measure the stream's drop and travel time on video. I tuned them live instead, and measuring them properly is next.</li>
+        </ul>
+
+        <h2>How I worked with AI</h2>
+        <p>I used Claude Code for the software and as a tutor for the electronics. I set the goals, made the design decisions, did every physical build and test, and decided what to fix next. The rule I held myself to was not to follow instructions blindly. I had it explain every step until I understood why, and I pushed back when something didn't make sense.</p>
+        <p>Most of the real progress came from questions. Why three resistors in series and not parallel? How does a transistor turn a few milliamps into enough current for the laser? Did turning on the lights mid-sweep ruin the data? (It didn't; the dot brightness proved it.) When the sweep's rows curved, should we model the curve? (The 3D model already explained almost all of it.) When I suspected the servos weren't returning to the same angle, I asked for a test to check, and that's what led to the biggest accuracy gain. And I said no to YOLO when the numbers didn't support it.</p>
+        <p>By the end I understood the system well enough to change any part of it, and to build it again without AI.</p>
+
+        <h2>What I learned</h2>
+        <ul>
+          <li><strong>Electronics:</strong> low-side transistor and MOSFET switching, sizing base resistors to a GPIO pin's limits, flyback diodes, isolating power supplies, soldering, I&sup2;C and PWM servo control, and diagnosing undervoltage.</li>
+          <li><strong>Computer vision:</strong> HSV color segmentation, background subtraction, stereo calibration and rectification, triangulation, sub-pixel template matching, and controlling exposure and white balance.</li>
+          <li><strong>Estimation and calibration:</strong> Kalman filtering, nonlinear least-squares model fitting (Levenberg&ndash;Marquardt) with outlier rejection, and servo backlash and repeatability.</li>
+          <li><strong>Engineering process:</strong> writing a plan with a budget and a parts list, testing in stages before adding power, debugging hardware by elimination, profiling before optimizing, and validating against a tape measure instead of trusting the numbers on screen.</li>
+          <li><strong>Tools:</strong> Python, OpenCV, NumPy, Picamera2, a Raspberry Pi over SSH, git, and directing AI coding agents with Claude Code.</li>
+        </ul>
+
+        <h2>What's next</h2>
+        <p>The applications I see are automated fire suppression and non-destructive defense against small drones. Before any of that: a rigid mount for the nozzle and laser, a careful outdoor recalibration, drop-off tests at measured distances so the arc comes from physics instead of hand-tuning, and having the cameras find the water stream itself so the turret can correct its own aim.</p>
+
+        <h2>Links</h2>
+        <ul>
+          <li><a href="https://github.com/AnalyticDog13/water-turret" target="_blank" rel="noopener">Code on GitHub</a></li>
+          <li><a href="https://github.com/AnalyticDog13/water-turret/blob/main/docs/Water%20Turret%20Project%20Plan.pdf" target="_blank" rel="noopener">The one-week project plan (PDF)</a></li>
+          <li><a href="https://github.com/AnalyticDog13/water-turret/blob/main/docs/WIRING.md" target="_blank" rel="noopener">Wiring document</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

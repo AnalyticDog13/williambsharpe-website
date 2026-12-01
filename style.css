@@ -211,3 +211,10 @@ table + p { margin-top: 1.75rem; }
 @media (prefers-reduced-motion: reduce) {
   .backdrop, .slide.incoming { transition: none; }
 }
+
+/* Water turret page: a non-16:9 video, paired portrait photos, a single portrait photo. */
+.figure video.clip { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--muted); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.pair img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.figure > img.portrait { display: block; max-width: 22rem; margin: 0 auto; }
+.figure > .breakout > img { display: block; width: 100%; height: auto; }
