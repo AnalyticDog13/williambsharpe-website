@@ -123,7 +123,7 @@ This mirrors rajan.sh/engineering.
 - Page header: h1 "Projects", then the subtitle "Things I've built" (the reference page has a one-line subtitle in the same spot).
 - A 32px gap, then an `<ol>` of projects with 28px between items: ongoing projects first, then newest first:
   1. **marko**: "Indoor AR wayfinding built from a floor plan and a single phone scan. No beacons, no QR codes." Meta: `Oct 2026–Present · 2nd place, BigRed//Hacks 2026`
-  2. **Autonomous Water Turret**: "A Raspberry Pi turret that tracks targets in 3D with two cameras, aims ahead of them and shoots them out of the air with water." Meta: `Nov 2026 · Hardware build, one week`
+  2. **Autonomous Stereo-Vision Turret**: "A Raspberry Pi turret that tracks targets in 3D with two cameras, aims ahead of them and shoots them out of the air with water." Meta: `Nov 2026 · Hardware build, one week`
   3. **Stitch**: "An IT department on every company Mac: local AI that installs new software, points at the buttons and answers offline." Meta: `Nov 2026 · Finalist, Local AI Hackathon at Cornell`
   4. **rightnow-ai**: "A self-hosted, open-source cold-email platform: mailbox warm-up, campaigns, a unified inbox and a CRM." Meta: `Oct 2026 · Open source, verified live`
   5. **AI-Powered Web Design Agency**: "An AI pipeline that finds local businesses with weak websites, scores them, and pitches a better one." Meta: `May–Aug 2026 · Founder, Los Angeles`
