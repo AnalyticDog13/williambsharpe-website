@@ -103,6 +103,11 @@
 
         <h2>Stereo calibration</h2>
         <p>I mounted both cameras on one rigid board, leveled them, and printed a checkerboard. The printer scaled it to 96%, so instead of reprinting I measured the real squares (24.0 mm) and used that. To collect data quickly I had a capture tool built that shows both cameras live and saves a pair only when the board is fully visible in both and held still, since the two cameras aren't hardware-synchronized. An auto mode saves whenever the board moves to a new pose. I captured about 60 pairs from 0.5 to 2.2 m at steep tilts and checked coverage between sessions to fill gaps.</p>
+
+        <div class="figure">
+          <img class="rounded" src="../img/water-turret/stereo-calibration-capture.webp" alt="The stereo capture tool on a monitor: left and right camera views side by side, me holding the printed checkerboard with its detected corners drawn in rainbow colors, blue dots marking where earlier boards were saved, 'HOLD STILL' above each view and 'pairs saved: 26, auto: ON' below" loading="lazy" width="1600" height="1200">
+          <p class="caption"><em>Collecting stereo calibration data. The board is found in both cameras at once, and the blue dots show where earlier saved boards landed, so I could see which parts of the view still needed coverage.</em></p>
+        </div>
         <p>The first test exposed a real problem: depth was right at 3 to 4 ft but off by 25 cm at 5 ft. Each camera was adjusting its own white balance, so the red mask differed between views and shifted the measured disparity by several pixels. The fix was to lock both cameras to identical exposure and color gains and to measure disparity by matching image patches with sub-pixel accuracy rather than comparing mask centers. Later, after moving the rig, a 20-second self-check I'd added caught a 3.2 px drift: the cameras had twisted about 0.3&deg; relative to each other. I tightened the mounts and recalibrated, and the new calibration came out better than the first.</p>
         <table>
           <thead><tr><th>Tape-measured</th><th class="n">Measured</th><th class="n">Error</th></tr></thead>
