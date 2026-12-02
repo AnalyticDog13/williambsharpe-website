@@ -46,12 +46,12 @@
 
       <article>
         <div class="figure">
-          <div class="media breakout">
-            <video autoplay loop muted playsinline controls preload="metadata" poster="../img/water-turret/shooting-two-angles-poster.jpg" aria-label="Two angles of the outdoor test at night. First a wide shot: I swing a red balloon on a string from a long pole while the turret on the table follows it. Then a close shot from behind the turret: the nozzle tracks the swinging balloon and sprays water at it.">
-              <source src="../img/water-turret/shooting-two-angles.mp4" type="video/mp4">
-            </video>
+          <div class="breakout">
+            <video class="clip" autoplay loop muted playsinline controls preload="metadata" poster="../img/water-turret/tracker-view-poster.jpg" width="1280" height="480" aria-label="The turret's own view from its left and right cameras at night: a red balloon swings through the frame, circled in green, while a magenta cross marks the aim point ahead of it and a stream of water sprays toward it.">
+            <source src="../img/water-turret/tracker-view.mp4" type="video/mp4">
+          </video>
           </div>
-          <p class="caption"><em>The turret tracking a swinging balloon and spraying it, from two angles: a wide shot, then from behind the turret. (Has sound.)</em></p>
+          <p class="caption"><em>What the turret sees. Left and right cameras side by side. Green circle: the detected target. Magenta cross: where it's aiming, ahead of the target to cover its motion and the water's travel time. The streak is the water.</em></p>
         </div>
 
         <p>The goal was simple to say and hard to do: build something that can shoot objects out of the air. A pair of cameras finds the target, measures where it is in 3D, works out where it will be by the time the water gets there, and swings a nozzle on a pan/tilt turret to meet it. In the demo the target is a red balloon swinging on a string, at night, in my backyard.</p>
@@ -166,12 +166,12 @@
         <p>Fire control is built to be safe by default. It starts disarmed; once armed it fires a continuous stream only while the aim is on the target, at most 10 s at a time and 20 s in any 30 s, and a watchdog closes the valve if the program stalls. Outdoors at night, I tuned it live: the balloon's color sat right at the old saturation cutoff, so I lowered it, and the stream kept trailing the balloon, so the log showed the lead wasn't enough once servo lag under the hose's weight, valve delay and the water's flight time were added up. Raising the lead to about 1 s at 2 to 3 m put the water on the balloon.</p>
 
         <div class="figure">
-          <div class="breakout">
-            <video class="clip" autoplay loop muted playsinline controls preload="metadata" poster="../img/water-turret/tracker-view-poster.jpg" width="1280" height="480" aria-label="The turret's own view from its left and right cameras at night: a red balloon swings through the frame, circled in green, while a magenta cross marks the aim point ahead of it and a stream of water sprays toward it.">
-            <source src="../img/water-turret/tracker-view.mp4" type="video/mp4">
-          </video>
+          <div class="media breakout">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="../img/water-turret/shooting-two-angles-poster.jpg" aria-label="Two angles of the outdoor test at night. First a wide shot: I swing a red balloon on a string from a long pole while the turret on the table follows it. Then a close shot from behind the turret: the nozzle tracks the swinging balloon and sprays water at it.">
+              <source src="../img/water-turret/shooting-two-angles.mp4" type="video/mp4">
+            </video>
           </div>
-          <p class="caption"><em>What the turret sees. Left and right cameras side by side. Green circle: the detected target. Magenta cross: where it's aiming, ahead of the target to cover its motion and the water's travel time. The streak is the water.</em></p>
+          <p class="caption"><em>The turret tracking a swinging balloon and spraying it, from two angles: a wide shot, then from behind the turret. (Has sound.)</em></p>
         </div>
 
         <p>The result: the turret consistently tracked the balloon as it swung through the air and kept hitting it with water from a distance.</p>
