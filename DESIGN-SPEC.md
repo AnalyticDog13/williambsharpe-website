@@ -123,13 +123,14 @@ This mirrors rajan.sh/engineering.
 - Page header: h1 "Projects", then the subtitle "Things I've built" (the reference page has a one-line subtitle in the same spot).
 - A 32px gap, then an `<ol>` of projects with 28px between items: ongoing projects first, then newest first:
   1. **marko**: "Indoor AR wayfinding built from a floor plan and a single phone scan. No beacons, no QR codes." Meta: `Oct 2026–Present · 2nd place, BigRed//Hacks 2026`
-  2. **Autonomous Stereo-Vision Turret**: "A Raspberry Pi turret that tracks targets in 3D with two cameras, aims ahead of them and shoots them out of the air with water." Meta: `Nov 2026 · Hardware build, one week`
-  3. **Stitch**: "An IT department on every company Mac: local AI that installs new software, points at the buttons and answers offline." Meta: `Nov 2026 · Finalist, Local AI Hackathon at Cornell`
-  4. **rightnow-ai**: "A self-hosted, open-source cold-email platform: mailbox warm-up, campaigns, a unified inbox and a CRM." Meta: `Oct 2026 · Open source, verified live`
-  5. **AI-Powered Web Design Agency**: "An AI pipeline that finds local businesses with weak websites, scores them, and pitches a better one." Meta: `May–Aug 2026 · Founder, Los Angeles`
-  6. **Kalshi Weather Trading Bot**: "A bot that prices weather markets in 5 cities from 139-member ensemble forecasts and trades the gap." Meta: `Mar–Apr 2026 · Solo build, ran live`
+  2. **Swarm Robotics**: "Small, low-cost robots that work together to do what one robot can't do alone." Meta: `Dec 2026–Present · In development`
+  3. **Autonomous Stereo-Vision Turret**: "A Raspberry Pi turret that tracks targets in 3D with two cameras, aims ahead of them and shoots them out of the air with water." Meta: `Nov 2026 · Hardware build, one week`
+  4. **Stitch**: "An IT department on every company Mac: local AI that installs new software, points at the buttons and answers offline." Meta: `Nov 2026 · Finalist, Local AI Hackathon at Cornell`
+  5. **rightnow-ai**: "A self-hosted, open-source cold-email platform: mailbox warm-up, campaigns, a unified inbox and a CRM." Meta: `Oct 2026 · Open source, verified live`
+  6. **AI-Powered Web Design Agency**: "An AI pipeline that finds local businesses with weak websites, scores them, and pitches a better one." Meta: `May–Aug 2026 · Founder, Los Angeles`
+  7. **Kalshi Weather Trading Bot**: "A bot that prices weather markets in 5 cities from 139-member ensemble forecasts and trades the gap." Meta: `Mar–Apr 2026 · Solo build, ran live`
 - Each title links to that project's page in `projects/`. On rajan.sh the titles link straight out to GitHub. Here they open an in-site page, and the repo is linked from there.
-- rajan.sh splits pinned items from a "More" list under a hairline rule. With six projects there is still one list. If the list grows past about six, add `<section>` with a 40px top margin, `border-top: 1px solid var(--border)`, 32px top padding, and a "More" label (12px, 500 weight, fg).
+- rajan.sh splits pinned items from a "More" list under a hairline rule. With seven projects there is still one list. If the list grows past about seven, add `<section>` with a 40px top margin, `border-top: 1px solid var(--border)`, 32px top padding, and a "More" label (12px, 500 weight, fg).
 - The page ends with a small credit line, 64px below the list, in 12/20 sans at muted-fg 60%: "this website is heavily inspired by the work of [Rajan Agarwal]" (lowercase, the name underlined and linked to linkedin.com/in/rajansagarwal).
 
 ## 8. Project pages (`projects/*.html`)
@@ -160,6 +161,7 @@ The template is rajan.sh's article page (for example /tinker or /multiplayer).
   - Columns after the first get 16px of left padding, and a paragraph right after a table gets a 28px top margin.
 - `hr`: 1px `--border`, 32px vertical margin.
 - **Links section:** the last `h2` on every project page is "Links". It lists the GitHub repo (or repos) first, then demos and other resources, as a plain `ul` of underlined links. Together with the header meta line, this means the repo can be reached from the top and the bottom of the page. The exception is a private repo: marko's repo is private, so its page links only the demo, the 3D map and the deck. The Stitch page has no Links section: William asked for no repeated content on it, and every link already appears once in the header, a caption or the text.
+- The Swarm Robotics page is intentionally brief: a short description, one sentence saying it's vague because of a planned patent, and a list of skills. No images, links or technical details.
 - Video: a YouTube iframe (youtube-nocookie) inside a 16:9 frame with a 6px radius, lazy-loaded.
 - Autoplaying loop videos (muted, `playsinline`, with a poster frame) go in the same 16:9 frame.
 - There is no footer and no "next project" block. Navigation is the header, as on rajan.sh.
